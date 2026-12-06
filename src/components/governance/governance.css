@@ -1,0 +1,236 @@
+/*
+ * Homepage styles that apply the Transient Labs style guide
+ * (/mnt/project-files/style-guide/transient-labs-style-guide.html):
+ * hairline serif display, mono caps labels, navy-black ink, square 0.5px
+ * outline buttons, hairline grids instead of shadowed cards, navy band to close.
+ * Everything is scoped under .gov so the rest of the site is unchanged.
+ */
+@import "@fontsource-variable/newsreader/opsz.css";
+@import "@fontsource-variable/newsreader/opsz-italic.css";
+@import "@fontsource-variable/inter/index.css";
+@import "@fontsource-variable/jetbrains-mono/index.css";
+
+.gov {
+  --g-paper: #f7f2e8;
+  --g-panel: #ede6da;
+  --g-surface: #fbf8f2;
+  --g-ink: #15263d;
+  --g-text: #1d1d1d;
+  --g-meta: #5c6b67;
+  --g-hair: rgba(21, 38, 61, 0.12);
+  --g-hair-strong: rgba(21, 38, 61, 0.24);
+  --g-signal: #1f3f93;
+  --g-signal-hi: #8fa8ec;
+  --g-stage: #0b1524;
+  --g-on-ink: #f7f2e8;
+  --g-display: "Newsreader Variable", "Newsreader", "Tiempos Headline", Georgia, "Times New Roman", serif;
+  --g-body: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --g-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --g-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: relative;
+  z-index: 1;
+  background: var(--g-paper);
+  color: var(--g-text);
+  font-family: var(--g-body);
+  font-weight: 350;
+}
+
+.gov ::selection {
+  background: var(--g-signal);
+  color: var(--g-on-ink);
+}
+
+.gov .g-display {
+  font-family: var(--g-display);
+  font-weight: 200;
+  color: var(--g-ink);
+  text-wrap: balance;
+  font-optical-sizing: auto;
+}
+
+.gov .g-h1 {
+  font-size: clamp(2.6rem, 5.4vw, 4.6rem);
+  line-height: 1.06;
+  letter-spacing: -0.012em;
+}
+
+.gov .g-h2 {
+  font-size: clamp(2rem, 3.6vw, 3.1rem);
+  line-height: 1.14;
+  letter-spacing: 0.005em;
+}
+
+.gov .g-h3 {
+  font-size: 1.5rem;
+  line-height: 1.28;
+  letter-spacing: 0.01em;
+  font-weight: 300;
+}
+
+.gov .g-mono {
+  font-family: var(--g-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--g-meta);
+  font-weight: 400;
+}
+
+.gov .g-lede {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--g-text);
+}
+
+.gov .g-band {
+  border-top: 1px solid var(--g-hair);
+  padding-block: clamp(64px, 9vw, 120px);
+}
+
+.gov .g-wrap {
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: max(20px, env(safe-area-inset-left, 0px));
+}
+
+@media (min-width: 640px) {
+  .gov .g-wrap {
+    padding-inline: 32px;
+  }
+}
+
+.gov .g-sec-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 24px 64px;
+  align-items: start;
+  margin-bottom: clamp(40px, 5vw, 64px);
+}
+
+.gov .g-sec-head > * {
+  min-width: 0;
+}
+
+@media (max-width: 860px) {
+  .gov .g-sec-head {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gov .g-btn {
+  font-family: var(--g-mono);
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--g-ink);
+  background: transparent;
+  border: 0.5px solid var(--g-ink);
+  border-radius: 0;
+  min-height: 44px;
+  padding: 10px 20px;
+  cursor: pointer;
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  text-decoration: none;
+  transition: background-color 0.4s var(--g-ease), color 0.4s var(--g-ease);
+}
+
+.gov .g-btn:hover,
+.gov .g-btn.solid {
+  background: var(--g-ink);
+  color: var(--g-on-ink);
+}
+
+.gov .g-btn.solid:hover {
+  background: var(--g-signal);
+  border-color: var(--g-signal);
+}
+
+.gov .g-btn.on-dark {
+  color: var(--g-on-ink);
+  border-color: var(--g-on-ink);
+}
+
+.gov .g-btn.on-dark:hover,
+.gov .g-btn.on-dark.solid {
+  background: var(--g-on-ink);
+  color: var(--g-ink);
+}
+
+.gov .g-btn:focus-visible,
+.gov .g-link:focus-visible,
+.gov button:focus-visible,
+.gov a:focus-visible {
+  outline: 2px solid var(--g-signal);
+  outline-offset: 3px;
+}
+
+.gov .g-link {
+  font-family: var(--g-mono);
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--g-ink);
+  text-decoration: none;
+  border-bottom: 0.5px solid var(--g-hair-strong);
+  padding-block: 12px 2px;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  transition: border-color 0.4s var(--g-ease), color 0.4s var(--g-ease);
+}
+
+.gov .g-link:hover {
+  border-color: var(--g-ink);
+  color: var(--g-signal);
+}
+
+.gov .g-grid {
+  display: grid;
+  border-top: 1px solid var(--g-hair);
+  border-left: 1px solid var(--g-hair);
+}
+
+.gov .g-grid > * {
+  border-right: 1px solid var(--g-hair);
+  border-bottom: 1px solid var(--g-hair);
+  min-width: 0;
+}
+
+.gov .g-flow-dash {
+  stroke-dasharray: 4 7;
+  animation: g-dash 1.6s linear infinite;
+}
+
+@keyframes g-dash {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+
+.gov .g-pulse {
+  animation: g-pulse 2.4s var(--g-ease) infinite;
+}
+
+@keyframes g-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gov .g-flow-dash,
+  .gov .g-pulse {
+    animation: none;
+  }
+  .gov .g-btn,
+  .gov .g-link {
+    transition: none;
+  }
+}

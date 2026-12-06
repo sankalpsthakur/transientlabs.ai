@@ -32,7 +32,7 @@ export function ArticleLayout({
   pageType = 'blog',
 }: ArticleLayoutProps) {
   const ctaText = post.cta_text || "Book a 15-min scope call";
-  const ctaUrl = post.cta_url || "/#services";
+  const ctaUrl = post.cta_url || "/#engage";
 
   return (
     <div className="min-h-screen bg-[#fafafa] text-[#0a0a0a]">
