@@ -272,3 +272,20 @@ export const faqs = [
         a: "The assessment is fixed-scope and quoted in a working session. The pilot is quoted once the assessment has named the workflow, the systems and the hardware.",
     },
 ];
+
+export const publicWork = [
+    {
+        name: "3W held-out-well",
+        label: "Industrial AI · Evaluation",
+        description: "A benchmark protocol that separates wells, publishes its split rules, and makes scoring inspectable.",
+        limit: "Research protocol; a path to evaluate before deployment.",
+        href: "https://github.com/sankalpsthakur/3w-held-out-well",
+    },
+    {
+        name: "gridload-compact",
+        label: "Compact AI · Load forecasting",
+        description: "Small quantile forecasting models with an ONNX service, frozen configurations, and published evaluation logs.",
+        limit: "Archive evaluation; no official ranking claimed.",
+        href: "https://github.com/sankalpsthakur/gridload-compact",
+    },
+];

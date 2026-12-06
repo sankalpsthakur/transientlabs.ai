@@ -23,11 +23,11 @@ test('mobile navigation exposes podcast and the project CTA opens a usable form'
   await page.getByRole('button', { name: 'Toggle menu' }).click();
   await expect(page.locator('#mobile-navigation').getByRole('link', { name: 'Podcast', exact: true })).toHaveAttribute('href', '/the-deep-end');
   await page.keyboard.press('Escape');
-  await page.locator('#hero').getByRole('button', { name: 'Scope my project' }).click();
+  await page.locator('#hero').getByRole('button', { name: 'Book an architecture review' }).click();
   await expect(page.getByRole('dialog', { name: 'Project enquiry' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Scope your next system' })).toBeVisible();
   await expect(page.getByRole('textbox', { name: /Work email/ })).toBeVisible();
   await page.keyboard.press('Escape');
-  await expect(page.locator('#hero').getByRole('button', { name: 'Scope my project' })).toBeFocused();
+  await expect(page.locator('#hero').getByRole('button', { name: 'Book an architecture review' })).toBeFocused();
   // No submission: this check must never send a synthetic lead to the team.
 });

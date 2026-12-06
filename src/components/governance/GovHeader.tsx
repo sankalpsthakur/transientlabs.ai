@@ -45,7 +45,7 @@ export function GovHeader() {
             <div className="g-wrap flex h-[4.25rem] items-center justify-between gap-6">
                 <Link href="/" aria-label="Transient Labs home" className="flex shrink-0 items-center gap-2.5">
                     <BrandLogo variant="symbol" alt="" className="block h-7 w-7" />
-                    <BrandLogo variant="wordmark" alt="Transient Labs" className="block h-[1rem] w-auto sm:h-[1.1rem]" />
+                    <BrandLogo variant="wordmark" className="block h-[1rem] w-auto sm:h-[1.1rem]" />
                 </Link>
 
                 <nav aria-label="Main navigation" className="hidden items-center gap-7 lg:flex">
@@ -69,16 +69,16 @@ export function GovHeader() {
                     className="flex min-h-11 min-w-11 items-center justify-center lg:hidden"
                     style={{ color: "var(--g-ink)" }}
                     onClick={() => setMenuOpen((value) => !value)}
-                    aria-label={menuOpen ? "Close menu" : "Open menu"}
+                    aria-label="Toggle menu"
                     aria-expanded={menuOpen}
-                    aria-controls="gov-mobile-nav"
+                    aria-controls="mobile-navigation"
                 >
                     {menuOpen ? <X className="h-5 w-5" strokeWidth={1.25} /> : <Menu className="h-5 w-5" strokeWidth={1.25} />}
                 </button>
             </div>
 
             {menuOpen ? (
-                <nav id="gov-mobile-nav" aria-label="Mobile navigation" className="lg:hidden" style={{ borderTop: "1px solid var(--g-hair)" }}>
+                <nav id="mobile-navigation" aria-label="Mobile navigation" className="lg:hidden" style={{ borderTop: "1px solid var(--g-hair)" }}>
                     <ul className="g-wrap">
                         {navLinks.map((link) => (
                             <li key={link.href} style={{ borderBottom: "1px solid var(--g-hair)" }}>

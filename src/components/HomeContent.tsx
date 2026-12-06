@@ -7,7 +7,7 @@ import { MotionProvider } from "@/components/providers/MotionProvider";
 import { GovHeader } from "@/components/governance/GovHeader";
 import { GovHero } from "@/components/governance/GovHero";
 import { PurdueMap } from "@/components/governance/PurdueMap";
-import { AirGapped, ClosingBand, Engage, GovFAQ, Harness, Problem, Standards } from "@/components/governance/GovSections";
+import { AirGapped, ClosingBand, Engage, GovFAQ, Harness, LatestWork, Problem, Standards, type PodcastSummary } from "@/components/governance/GovSections";
 
 function ModalRenderer() {
     const { isOpen, close } = useContactModal();
@@ -19,7 +19,7 @@ function ModalRenderer() {
  * industrial operations. Styled from the Transient Labs style guide
  * (scoped under .gov in governance.css).
  */
-export function HomeContent() {
+export function HomeContent({ podcast }: { podcast: PodcastSummary }) {
     return (
         <MotionProvider>
             <ContactModalProvider>
@@ -36,6 +36,7 @@ export function HomeContent() {
                         <AirGapped />
                         <Standards />
                         <Engage />
+                        <LatestWork podcast={podcast} />
                         <GovFAQ />
                     </main>
                     <ClosingBand />

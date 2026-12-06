@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { HomeContent } from "@/components/HomeContent";
 import { getBrandAssetUrl, getSiteAssetUrl, siteBrand } from "@/lib/site-brand";
 import { faqs } from "@/components/governance/content";
+import { episodes } from "@/app/the-deep-end/data";
 
 const homeTitle = "Transient Labs | Governance harness for industrial AI agents";
 const homeDescription =
@@ -10,8 +11,16 @@ const homeDescription =
 export const metadata: Metadata = {
   title: { absolute: homeTitle },
   description: homeDescription,
-  openGraph: { title: homeTitle, description: homeDescription, url: siteBrand.siteUrl },
-  twitter: { title: homeTitle, description: homeDescription },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    siteName: siteBrand.name,
+    title: homeTitle,
+    description: homeDescription,
+    url: siteBrand.siteUrl,
+    images: [{ url: siteBrand.assets.social.ogDefault, width: 1200, height: 630, alt: `${siteBrand.name} - ${siteBrand.tagline}` }],
+  },
+  twitter: { card: "summary_large_image", title: homeTitle, description: homeDescription, images: [siteBrand.assets.social.twitterDefault] },
   alternates: {
     canonical: siteBrand.siteUrl,
   },
@@ -90,7 +99,7 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-      <HomeContent />
+      <HomeContent podcast={{ episodeCount: episodes.length, companionCount: episodes.filter(episode => episode.has_visual !== false).length, cover: episodes[2]?.cover ?? episodes[0].cover }} />
     </>
   );
 }

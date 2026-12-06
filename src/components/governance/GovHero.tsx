@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useReducedMotion } from "framer-motion";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Headphones } from "lucide-react";
 import { useContactModal } from "@/lib/contact-modal-context";
 import { trackEvent } from "@/lib/analytics";
 import { collaborators } from "./content";
@@ -143,6 +143,14 @@ export function GovHero() {
                                 See the Purdue map <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.25} />
                             </Link>
                         </div>
+                        <Link
+                            href="/the-deep-end"
+                            className="mt-8 inline-flex min-h-11 items-center gap-2 text-[14px] transition-opacity duration-300 hover:opacity-70"
+                            style={{ color: "var(--g-signal)" }}
+                            onClick={() => trackEvent("nav_click", { destination: "Podcast", href: "/the-deep-end", location: "hero" })}
+                        >
+                            <Headphones className="h-4 w-4" strokeWidth={1.25} /> Listen to The Deep End <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.25} />
+                        </Link>
                     </div>
                     <div className="min-w-0">
                         <PermitCard />

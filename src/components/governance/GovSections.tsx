@@ -2,12 +2,16 @@
 
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
-import { ArrowRight, ArrowUpRight, Minus, Plus } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, ArrowUpRight, Headphones, Minus, Plus } from "lucide-react";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { FadeIn } from "@/components/ui/Motion";
 import { useContactModal } from "@/lib/contact-modal-context";
 import { trackEvent } from "@/lib/analytics";
-import { airGapped, engagement, faqs, flow, primitives, problems, standards } from "./content";
+import { airGapped, engagement, faqs, flow, primitives, problems, publicWork, standards } from "./content";
+import { siteBrand } from "@/lib/site-brand";
+
+export type PodcastSummary = { episodeCount: number; companionCount: number; cover: string };
 import { AirGapDiagram } from "./AirGapDiagram";
 
 function SecHead({ label, title, children }: { label: string; title: ReactNode; children?: ReactNode }) {
@@ -311,8 +315,11 @@ export function ClosingBand() {
 
                 <div className="mt-20 grid gap-10 border-t pt-10 sm:grid-cols-2 lg:grid-cols-4" style={{ borderColor: "rgba(247,242,232,0.14)" }}>
                     <div className="flex flex-col gap-3">
-                        <BrandLogo variant="wordmark" tone="dark" alt="Transient Labs" className="block h-5 w-auto self-start" />
-                        <p className="text-[13px]" style={{ color: "rgba(247,242,232,0.6)" }}>
+                        <BrandLogo variant="lockup" tone="dark" className="block h-9 w-auto max-w-[15rem] self-start" />
+                        <p className="text-[13px]" style={{ color: "rgba(247,242,232,0.75)" }}>
+                            {siteBrand.tagline}
+                        </p>
+                        <p className="text-[13px]" style={{ color: "rgba(247,242,232,0.55)" }}>
                             Governance harness for AI agents in industrial operations.
                         </p>
                     </div>
@@ -361,5 +368,80 @@ function FooterCol({ title, links }: { title: string; links: { href: string; lab
                 ))}
             </ul>
         </div>
+    );
+}
+
+export function LatestWork({ podcast }: { podcast: PodcastSummary }) {
+    return (
+        <section id="latest-work" className="g-band scroll-mt-20" aria-labelledby="latest-work-title">
+            <div className="g-wrap">
+                <div className="g-sec-head">
+                    <FadeIn>
+                        <p className="g-mono">Recently from the lab</p>
+                    </FadeIn>
+                    <FadeIn delay={0.06}>
+                        <h2 id="latest-work-title" className="g-display g-h2 max-w-[22ch]">Work you can inspect.</h2>
+                        <p className="g-lede mt-6 max-w-[58ch]">
+                            Before you trust us near a control room, read how we think about one. Open evaluations, published protocols, and a
+                            long-form podcast on the systems underneath.
+                        </p>
+                    </FadeIn>
+                </div>
+                <div className="grid md:grid-cols-[minmax(0,1fr)_minmax(0,0.5fr)]" style={{ background: "var(--g-ink)", color: "var(--g-on-ink)" }}>
+                    <div className="p-7 sm:p-10 lg:p-12">
+                        <p className="g-mono flex items-center gap-2 !text-[rgba(247,242,232,0.6)]">
+                            <Headphones className="h-4 w-4" strokeWidth={1.25} /> The Deep End · With Sankalp Thakur
+                        </p>
+                        <h3 className="g-display mt-5 text-[2.2rem] leading-tight !text-[var(--g-on-ink)]">Go deep. Then see how it works.</h3>
+                        <p className="mt-4 max-w-[52ch] text-[15px] leading-relaxed" style={{ color: "rgba(247,242,232,0.74)" }}>
+                            Industrial networks, OT security, GPUs, control and mathematics, explained in long-form episodes with interactive
+                            working principles.
+                        </p>
+                        <dl className="mt-8 flex flex-wrap gap-10 border-t pt-6" style={{ borderColor: "rgba(247,242,232,0.14)" }}>
+                            <div className="flex flex-col-reverse">
+                                <dt className="g-mono mt-1 !text-[11px] !text-[rgba(247,242,232,0.55)]">Published episodes</dt>
+                                <dd className="g-display text-[2.6rem] leading-none tabular-nums !text-[var(--g-on-ink)]">{podcast.episodeCount}</dd>
+                            </div>
+                            <div className="flex flex-col-reverse">
+                                <dt className="g-mono mt-1 !text-[11px] !text-[rgba(247,242,232,0.55)]">Interactive explainers</dt>
+                                <dd className="g-display text-[2.6rem] leading-none tabular-nums !text-[var(--g-on-ink)]">{podcast.companionCount}</dd>
+                            </div>
+                        </dl>
+                        <Link
+                            href="/the-deep-end"
+                            className="g-btn on-dark solid mt-9"
+                            onClick={() => trackEvent("cta_click", { cta_text: "Explore the podcast", cta_location: "latest_work" })}
+                        >
+                            Explore the podcast <ArrowRight className="h-4 w-4" strokeWidth={1.25} />
+                        </Link>
+                    </div>
+                    <div className="relative min-h-64 border-t md:border-l md:border-t-0" style={{ borderColor: "rgba(247,242,232,0.14)" }}>
+                        <Image src={podcast.cover} alt="The Deep End episode artwork: Industrial Networks and OT Security" fill sizes="(min-width: 768px) 32vw, 100vw" className="bg-[#101216] object-contain" />
+                    </div>
+                </div>
+                <div className="g-grid mt-0 md:grid-cols-2" style={{ borderTop: 0 }}>
+                    {publicWork.map((work) => (
+                        <article key={work.name} className="flex flex-col gap-3 p-7 sm:p-9">
+                            <p className="g-mono !text-[11px]">{work.label}</p>
+                            <h3 className="g-display g-h3">{work.name}</h3>
+                            <p className="text-[15px] leading-relaxed">{work.description}</p>
+                            <p className="text-[13px]" style={{ color: "var(--g-meta)" }}>
+                                {work.limit}
+                            </p>
+                            <a
+                                href={work.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="g-link mt-auto self-start"
+                                onClick={() => trackEvent("outbound_click", { destination: work.name, url: work.href, location: "latest_work" })}
+                            >
+                                Read the project <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.25} />
+                                <span className="sr-only">: {work.name} (opens in a new tab)</span>
+                            </a>
+                        </article>
+                    ))}
+                </div>
+            </div>
+        </section>
     );
 }
