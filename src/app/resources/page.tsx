@@ -146,7 +146,7 @@ export default function ResourcesPage() {
             Building something complex? We offer free scoping calls for founders.
           </p>
           <Link
-            href="/#services"
+            href="/#engage"
             className="inline-flex items-center gap-2 bg-ink text-paper px-8 py-4 font-mono text-sm font-semibold hover:bg-ink/80 transition-colors"
           >
             Book a Free Call

@@ -41,7 +41,7 @@ function IndustrialHeader() {
         <div className="flex min-h-20 items-center justify-between gap-5">
           <Link href="/" aria-label="Transient Labs home"><BrandLogo variant="wordmark" tone="dark" className="h-5 w-auto sm:h-6" /></Link>
           <nav className="flex items-center gap-3 sm:gap-6">
-            <Link href="/#services" className="hidden text-sm text-[#f1eee5]/65 transition-colors hover:text-white sm:block">Sprints</Link>
+            <Link href="/#engage" className="hidden text-sm text-[#f1eee5]/65 transition-colors hover:text-white sm:block">Engage</Link>
             <Link href="/contact" className="inline-flex min-h-11 items-center rounded-full bg-[#d7ff64] px-4 text-xs font-semibold uppercase tracking-[0.16em] text-[#111616] transition-transform hover:-translate-y-0.5">Scope the site</Link>
           </nav>
         </div>

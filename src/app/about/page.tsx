@@ -161,7 +161,7 @@ export default function AboutPage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
-              href="/#services"
+              href="/#engage"
               className="inline-flex items-center justify-center gap-2 bg-ink text-paper px-8 py-4 font-mono text-sm font-semibold hover:bg-ink/80 transition-colors"
             >
               See pricing
