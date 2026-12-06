@@ -7,6 +7,7 @@ import { MotionProvider } from "@/components/providers/MotionProvider";
 import { GovHeader } from "@/components/governance/GovHeader";
 import { GovHero } from "@/components/governance/GovHero";
 import { PurdueMap } from "@/components/governance/PurdueMap";
+import { PlatformLayers } from "@/components/governance/PlatformLayers";
 import { AirGapped, ClosingBand, Engage, GovFAQ, Harness, LatestWork, Problem, Standards, type PodcastSummary } from "@/components/governance/GovSections";
 
 function ModalRenderer() {
@@ -31,6 +32,7 @@ export function HomeContent({ podcast }: { podcast: PodcastSummary }) {
                     <main id="main" className="overflow-x-clip">
                         <GovHero />
                         <Problem />
+                        <PlatformLayers />
                         <Harness />
                         <PurdueMap />
                         <AirGapped />
