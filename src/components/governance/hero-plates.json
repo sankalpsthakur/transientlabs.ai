@@ -1,0 +1,6 @@
+{
+  "source": "vector",
+  "scene": "/hero-parallax/scene.svg",
+  "mid": "/hero-parallax/mid.svg",
+  "near": "/hero-parallax/near.svg"
+}
