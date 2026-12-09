@@ -6,6 +6,7 @@ import { ContactModalProvider, useContactModal } from "@/lib/contact-modal-conte
 import { MotionProvider } from "@/components/providers/MotionProvider";
 import { GovHeader } from "@/components/governance/GovHeader";
 import { GovHero } from "@/components/governance/GovHero";
+import { ParallaxCover } from "@/components/governance/ParallaxCover";
 import { PurdueMap } from "@/components/governance/PurdueMap";
 import { PlatformLayers } from "@/components/governance/PlatformLayers";
 import { AirGapped, ClosingBand, Engage, GovFAQ, Harness, LatestWork, Problem, Standards, type PodcastSummary } from "@/components/governance/GovSections";
@@ -30,6 +31,7 @@ export function HomeContent({ podcast }: { podcast: PodcastSummary }) {
                     </a>
                     <GovHeader />
                     <main id="main" className="overflow-x-clip">
+                        <ParallaxCover />
                         <GovHero />
                         <Problem />
                         <PlatformLayers />
